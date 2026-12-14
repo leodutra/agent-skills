@@ -1038,6 +1038,11 @@ awkward (L45).
   Negating is fine where the value isn't made for that one use: `if !items.is_empty()` reads a
   method every caller shares. Nor does the rule ask for a `not` in the name (`is_not_editable`):
   find the word for the result itself (S100).
+- **A name doesn't repeat its context.** A name is read with its type, module or receiver beside it,
+  so saying that again adds length and no meaning: `user.messages()`, not `user.user_messages()`;
+  `Invoice { total }`, not `Invoice { invoice_total }`. A type that is imported and read on its own
+  keeps its subject, because there the module is out of sight: `ParsePortError` and `UserId` are
+  right even in modules `port` and `user` (S101).
 - **Accessors follow std's names**, so callers guess them right: `foo()` returns a reference (or a
   `Copy` value), `foo_mut()` a mutable one, `set_foo()` replaces, `take_foo()` empties and returns
   the old value, `replace_foo()` sets and returns it. A `get_` prefix adds nothing. A refinement's
