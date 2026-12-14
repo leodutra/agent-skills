@@ -260,7 +260,8 @@ pub const HTTP: Port = Port::literal(80);
   `parking_lot`) leaves no flag, so code holding it MUST NOT panic.
 - A name says what the thing does, never a catch-all (`Manager`, `Service`, `Utils`) or an abbreviation a
   newcomer wouldn't know; a single-letter lifetime or generic parameter only where one letter is
-  unambiguous. Accessors follow std: `foo()`, `foo_mut()`, `set_foo()`, `take_foo()`,
+  unambiguous. A value computed for one use is named for the result that use expects:
+  `set_readonly(is_archived)`, not `set_readonly(!is_editable)`. Accessors follow std: `foo()`, `foo_mut()`, `set_foo()`, `take_foo()`,
   `replace_foo()`, never `get_foo()`.
 - A trait exists only for a real abstraction need: a second implementation, a test double, outside
   implementors, a generic algorithm, or methods on a foreign type (an extension trait, named

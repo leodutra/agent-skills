@@ -151,6 +151,7 @@ restates, and the note says why the model needs it before linting. `;` separates
 | S86 | skill | "Each `.await` can cancel"; "A future dropped there MUST NOT break a domain invariant" |  | judgment:cancellation/bad.rs; judgment:cancellation/good.rs; judgment:cancellation/allowed-best-effort.rs |
 | L45 | lint | clippy::needless_for_each |  |  |
 | S87 | skill | "A name says what the thing does" |  | judgment:naming/bad.rs; judgment:naming/good.rs |
+| S100 | skill | "A value computed for one use is named for the result that use expects" | no lint: needs the name's meaning | judgment:naming/bad-opposite-name.rs; judgment:naming/good-expected-result.rs |
 | S88 | skill | "Accessors follow std" |  | judgment:naming/bad.rs; judgment:naming/good.rs |
 | S89 | skill | "A trait exists only for a real abstraction need"; "An extension trait (`…Ext`) with a single implementation"; "A trait over several foreign types for generic" |  | judgment:proportionality/bad.rs; judgment:proportionality/allowed-ext-trait.rs |
 | S90 | skill | "An operator means its mathematical or logical operation" |  | judgment:code-shape/bad-operator.rs; judgment:code-shape/good.rs |

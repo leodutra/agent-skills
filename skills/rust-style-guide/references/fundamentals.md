@@ -1021,6 +1021,23 @@ awkward (L45).
   (`cnt`, `mgr`), costs every newcomer a lookup. A single letter is fine for a lifetime or generic
   parameter whose role is plain (`'a` tying an output to an input, `T` in a container); where
   several are in play, names say which is which (`'input`, `S: Store`) (S87).
+- **A name reflects the expected result.** A value computed for one use is named for what that use
+  asks. Named for the opposite, it makes the reader flip it back at the call, and a forgotten `!`
+  still compiles:
+
+  ```rust
+  // Bad: the call asks "read-only?", the name answers "editable?"
+  let is_editable = age_days <= 30;
+  permissions.set_readonly(!is_editable);
+
+  // Good: the name answers the question the call asks
+  let is_archived = age_days > 30;
+  permissions.set_readonly(is_archived);
+  ```
+
+  Negating is fine where the value isn't made for that one use: `if !items.is_empty()` reads a
+  method every caller shares. Nor does the rule ask for a `not` in the name (`is_not_editable`):
+  find the word for the result itself (S100).
 - **Accessors follow std's names**, so callers guess them right: `foo()` returns a reference (or a
   `Copy` value), `foo_mut()` a mutable one, `set_foo()` replaces, `take_foo()` empties and returns
   the old value, `replace_foo()` sets and returns it. A `get_` prefix adds nothing. A refinement's
