@@ -318,8 +318,9 @@ futures; locks across `.await`; >3 bools; glob imports; `for_each`; needless pas
 `Cell`/`RefCell`/`Mutex`/`RwLock`; banned clock/`rand`/`uuid` calls; `catch_unwind`; reading a
 poisoned lock;
 `process::abort`/`exit`; lossy `as`; `&s[a..b]` on `str`; hash `for` loops; debug and print macros;
-`&String`/`&Vec`/`&Box` params; std conventions (`as_`/`to_`/`into_` receivers, std-trait
-look-alikes, `is_empty` beside `len`, `Default` beside `new()`).
+`&String`/`&Vec`/`&Box` params; variants repeating their enum's name; std conventions
+(`as_`/`to_`/`into_` receivers, std-trait look-alikes, `is_empty` beside `len`, `Default` beside
+`new()`).
 
 Review every other rule, and what slips past a lint that looks like it holds:
 - `new` returning `Result`; private type missing `Debug`; private `Result<_, ()>`;

@@ -1007,6 +1007,7 @@ Each `.await` is a point where the task can pause while other tasks run.
 | --- | --- |
 | `wildcard_imports` | `use foo::*` (except `use super::*` in tests, and preludes) |
 | `needless_for_each` | `.for_each(…)` where a `for` loop reads plainer |
+| `enum_variant_names` | variants that repeat the enum's name (`Status::StatusOpen`), or all share an affix |
 
 A glob import hides where a name comes from. It also lets a new item added upstream shadow, or
 clash with, one of yours, with no change in your file (L48). A `for` loop says "loop" in one word.
@@ -1042,7 +1043,10 @@ awkward (L45).
   so saying that again adds length and no meaning: `user.messages()`, not `user.user_messages()`;
   `Invoice { total }`, not `Invoice { invoice_total }`. A type that is imported and read on its own
   keeps its subject, because there the module is out of sight: `ParsePortError` and `UserId` are
-  right even in modules `port` and `user` (S101).
+  right even in modules `port` and `user` (S101). `enum_variant_names` holds the enum part, from
+  three variants up: `Status::Open`, not `Status::StatusOpen` (L52). Its sibling for fields,
+  `struct_field_names`, is left out: it also flags any fields that all share an affix, and
+  `created_at`, `updated_at`, `deleted_at` are right. Fields stay with review.
 - **Accessors follow std's names**, so callers guess them right: `foo()` returns a reference (or a
   `Copy` value), `foo_mut()` a mutable one, `set_foo()` replaces, `take_foo()` empties and returns
   the old value, `replace_foo()` sets and returns it. A `get_` prefix adds nothing. A refinement's

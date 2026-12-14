@@ -110,6 +110,10 @@ wrong_self_convention = "deny"
 should_implement_trait = "deny"
 len_without_is_empty = "deny"
 new_without_default = "deny"
+# Enum variants that repeat the enum's name (`Status::StatusOpen`) or all share an affix, from three
+# variants up. Behavior: a name doesn't repeat its context. A clippy default, listed to raise it to
+# deny. `struct_field_names` is left out: it flags `created_at`, `updated_at`, `deleted_at`.
+enum_variant_names = "deny"
 # A glob import (`use foo::*`) other than `use super::*` in a test module or a prelude. Lints:
 # every name says where it comes from.
 wildcard_imports = "deny"
